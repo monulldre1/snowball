@@ -17,9 +17,9 @@ MonoBehaviour:
   categories: []
   uiBounds:
     serializedVersion: 2
-    x: 1102
+    x: 1067
     y: 1684
-    width: 2086
+    width: 2121
     height: 1579
 --- !u!114 &114350483966674976
 MonoBehaviour:
@@ -266,7 +266,7 @@ MonoBehaviour:
     linkedSlots:
     - outputSlot: {fileID: 8926484042661614529}
       inputSlot: {fileID: 8926484042661614717}
-    position: {x: 1906.5, y: 2740.5}
+    position: {x: 1751, y: 2791.5}
     expandedSlots: []
     expanded: 1
     supecollapsed: 0
@@ -345,7 +345,7 @@ MonoBehaviour:
     linkedSlots:
     - outputSlot: {fileID: 8926484042661614538}
       inputSlot: {fileID: 8926484042661614721}
-    position: {x: 1841.5, y: 3029.5}
+    position: {x: 1622.5, y: 3066.5}
     expandedSlots: []
     expanded: 1
     supecollapsed: 0
@@ -1911,7 +1911,7 @@ MonoBehaviour:
     m_Value:
       m_Type:
         m_SerializableType: System.Single, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
-      m_SerializableObject: 0.02
+      m_SerializableObject: 0.005
     m_Space: -1
   m_Property:
     name: A
@@ -1943,7 +1943,7 @@ MonoBehaviour:
     m_Value:
       m_Type:
         m_SerializableType: System.Single, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
-      m_SerializableObject: 0.04
+      m_SerializableObject: 0.05
     m_Space: -1
   m_Property:
     name: B
@@ -2365,7 +2365,7 @@ MonoBehaviour:
   m_UIIgnoredErrors: []
   m_Parent: {fileID: 114350483966674976}
   m_Children: []
-  m_UIPosition: {x: 1102, y: 2425}
+  m_UIPosition: {x: 1067, y: 2462}
   m_UICollapsed: 0
   m_UISuperCollapsed: 0
   m_InputSlots: []
@@ -2782,7 +2782,7 @@ MonoBehaviour:
   m_UIIgnoredErrors: []
   m_Parent: {fileID: 114350483966674976}
   m_Children: []
-  m_UIPosition: {x: 1835, y: 2891}
+  m_UIPosition: {x: 1600, y: 2921}
   m_UICollapsed: 0
   m_UISuperCollapsed: 0
   m_InputSlots: []
@@ -2839,7 +2839,7 @@ MonoBehaviour:
   m_UIIgnoredErrors: []
   m_Parent: {fileID: 114350483966674976}
   m_Children: []
-  m_UIPosition: {x: 1894, y: 2850}
+  m_UIPosition: {x: 1870, y: 2938}
   m_UICollapsed: 0
   m_UISuperCollapsed: 0
   m_InputSlots:
