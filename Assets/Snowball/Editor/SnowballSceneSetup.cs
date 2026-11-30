@@ -49,7 +49,7 @@ public static class SnowballSceneSetup
         }
 
         // 4) Alte Objekte entfernen (auch die aus früheren Versionen dieses Menüs)
-        foreach (var n in new[] { "Hang", "Hindernisse", "Schnee-Terrain", "Wald", "Schneeball" })
+        foreach (var n in new[] { "Hang", "Hindernisse", "Schnee-Terrain", "Wald", "Schneeball", "HUD" })   // "HUD" = alte Version mit eigenem Canvas
         {
             var old = GameObject.Find(n);
             if (old) Object.DestroyImmediate(old);
@@ -81,6 +81,9 @@ public static class SnowballSceneSetup
             cam.transform.LookAt(ball.transform);
             cam.farClipPlane = 600f;   // nicht weiter rendern als nötig
         }
+
+        // 9) HUD in den vorhandenen Canvas der Szene bauen
+        SnowballHudBuilder.Build();
 
         Selection.activeGameObject = visual;
         AssetDatabase.SaveAssets();
@@ -171,7 +174,10 @@ public static class SnowballSceneSetup
         var flakes = ball.AddComponent<SnowballFlakes>();
         Wire(flakes, ("ball", rb), ("flakes", vfx));
         Wire(ball.AddComponent<SnowballDeformation>(), ("form", form.transform), ("visual", visual.transform), ("generator", gen));
-        Wire(ball.AddComponent<SnowballDamage>(), ("generator", gen), ("flakes", flakes));
+        var deformation = ball.GetComponent<SnowballDeformation>();
+        var magnet = ball.AddComponent<SnowMagnet>();
+        Wire(magnet, ("deformation", deformation), ("flakes", flakes), ("clumpMaterial", mat));
+        Wire(ball.AddComponent<SnowballDamage>(), ("generator", gen), ("flakes", flakes), ("magnet", magnet));
         return ball;
     }
 

@@ -75,7 +75,9 @@ public class ForestGenerator : MonoBehaviour
             cap.center = new Vector3(0f, 1.5f, 0f);
             cap.height = 3f;
             cap.radius = 0.35f;
-            go.AddComponent<SnowballObstacle>().damagePerSpeed = treeDamagePerSpeed;
+            var obstacle = go.AddComponent<SnowballObstacle>();
+            obstacle.damagePerSpeed = treeDamagePerSpeed;
+            obstacle.snowSticks = true;   // an Bäumen bleibt Schnee hängen -> Magnet (F)
         }
 
         for (int i = 0; i < rockCount; i++)

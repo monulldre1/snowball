@@ -11,6 +11,7 @@ public class SnowballDamage : MonoBehaviour
 {
     [SerializeField] SnowballMeshGenerator generator;
     [SerializeField] SnowballFlakes flakes;
+    [SerializeField] SnowMagnet magnet;
 
     [Tooltip("Unter dieser Aufprallgeschwindigkeit (m/s) passiert nichts")]
     public float minImpactSpeed = 2f;
@@ -34,12 +35,19 @@ public class SnowballDamage : MonoBehaviour
         nextHitTime = Time.time + hitCooldown;
 
         // 1) Schnee verlieren
-        if (deformation.LoseSnow(impact * obstacle.damagePerSpeed)) return;   // zerfallen -> Neustart
+        float lost = impact * obstacle.damagePerSpeed;
+        ContactPoint contact = c.GetContact(0);
+
+        // Bei Bäumen bleibt der Schnee hängen und kann mit dem Magneten (F) zurückgeholt werden
+        if (obstacle.snowSticks && magnet != null)
+            magnet.Stick(contact.point, contact.normal, lost);
+
+        if (deformation.LoseSnow(lost)) return;   // zerfallen -> Neustart
 
         // 2) Delle: Aufprallpunkt in den lokalen Raum des Meshes umrechnen
         if (generator != null)
         {
-            Vector3 hit = c.GetContact(0).point;
+            Vector3 hit = contact.point;
             Vector3 local = generator.transform.InverseTransformPoint(hit);
             generator.AddDent(local, Mathf.Min(impact * dentPerSpeed, 0.3f));
         }

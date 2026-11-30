@@ -78,6 +78,40 @@ Ressourcen:
 - Ein Baum hat ca. 100 Dreiecke, ein Stein ca. 120.
 - Bäume haben einen Kapsel-Collider, Steine einen Kugel-Collider, keine MeshCollider.
 
+## Schnee-Magnet und Oberfläche
+
+- **Schnee bleibt an Bäumen hängen** (`SnowballObstacle.snowSticks`, bei Bäumen an): Der Schnee, den der Ball beim Aufprall verliert, bleibt als Klumpen an der Aufprallstelle hängen. Bei Steinen ist er verloren.
+- **F = Magnet** (`SnowMagnet.cs`, Cooldown 5 s, Reichweite 40 m): Alle Klumpen in Reichweite fliegen immer schneller zum Ball, wie Metall zu einem Magneten. Beim Ankommen bekommt der Ball genau den Schnee zurück, den er verloren hat. Der Cooldown startet nur, wenn wirklich etwas angezogen wurde.
+- **HUD**: siehe Abschnitt „Oberfläche (HUD)“.
+
+Ressourcen:
+- Klumpen haben keinen Collider und kein eigenes Skript. Ein einziges Skript bewegt alle.
+- Klumpen werden wiederverwendet (Object Pool). Es gibt höchstens 24, weitere Treffer wachsen in den ältesten hinein.
+- Alle Klumpen teilen sich ein generiertes Mesh (aus `RockMeshBuilder`) und das Schneeball-Material.
+
+## Oberfläche (HUD)
+
+Das Menü **Tools → Schneeball → HUD aufbauen** baut das HUD in den Canvas, der schon in der Szene liegt. **Szene aufbauen** ruft es automatisch mit auf. Die Elemente liegen unter `Canvas/Snowball HUD` und sind normale UI-Objekte, die man im Editor verschieben und umfärben kann. Erneutes Ausführen ersetzt nur `Snowball HUD`. Alle Texte nutzen **Impact**, schwarz und fett (`Assets/Snowball/Fonts/Impact.ttf`), und bleiben das ganze Spiel sichtbar.
+
+| Ecke | Element | Skript |
+|---|---|---|
+| oben links | Tastenbelegung, darunter Größe, Rundheit und Magnet-Status | `GameHud` |
+| oben rechts | **MiniMap**, darunter der Pause-Knopf | `MiniMap` |
+| unten rechts | **Lebensanzeige** als frostiges Thermometer | `GameHud` |
+| Mitte (nur in der Pause) | **Weiter** / **Neustart** | `GameHud` |
+
+- **MiniMap**: Es gibt keine zweite Kamera. Beim Start wird *einmal* eine kleine Textur aus dem Terrain gemalt: Schatten nach Neigung, Bäume dunkelgrün, Steine grau. Danach wird pro Frame nur der Ausschnitt (120 m) mit dem Ball verschoben.
+- **Lebensanzeige**: Sie zeigt, wie weit der Ball vom Zerfallen entfernt ist. Leer heißt `minRadius` (0.2 m), voll heißt `healthFullRadius` (1 m). Die Farbe geht von fast weiß zu kräftigem Eisblau. Unter 25 % pulsiert sie. Die Eiskristalle darüber sind eine einmal erzeugte 32 × 128-Textur.
+- **Neustart** lädt die Szene neu, also beginnt alles von vorne. Dafür steht die Szene in den Build Settings, das HUD-Menü trägt sie automatisch ein.
+- Texte und Anzeige werden nur 10× pro Sekunde und nur bei Änderung gesetzt. Pause heißt `Time.timeScale = 0`.
+
+**Schärfe:**
+- Alle Texte sind **TextMeshPro** mit `Impact SDF` (Signed Distance Field). Sie bleiben in jeder Größe scharf, auch fett. Die TMP Essential Resources liegen in `Assets/TextMesh Pro`.
+- Abgerundete Flächen und Kreise sind eigene, hochaufgelöste Sprites (`Assets/Snowball/UI`), unkomprimiert und ohne Mipmaps. Die winzigen Unity-Standard-Sprites werden nicht mehr hochskaliert.
+- Ränder sind eigene Flächen statt `Outline`-Effekt.
+- Alle Größen richten sich nach der Referenzauflösung des Canvas (bei 3840 × 2160 doppelt so groß wie bei 1920 × 1080). Der Canvas hat **Pixel Perfect** an.
+- Im Game-Fenster sollte **Scale** auf 1x stehen und *Low Resolution Aspect Ratios* aus sein, sonst skaliert der Editor das Bild selbst hoch.
+
 ## Nächste Schritte (Ideen)
 
 - Im VFX: Block **Collide with Depth Buffer**, damit Flocken auf dem Hang liegen bleiben.

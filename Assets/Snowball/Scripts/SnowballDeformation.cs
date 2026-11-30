@@ -144,11 +144,11 @@ public class SnowballDeformation : MonoBehaviour
         visual.rotation = transform.rotation;                         // sichtbares Rollen
     }
 
-    // Kleine Anzeige zum Testen
-    void OnGUI()
+    // Wird vom Magneten aufgerufen: zurückgeholter Schnee kommt gleichmäßig wieder auf den Ball.
+    public void AddSnow(float amount)
     {
-        GUI.Label(new Rect(10, 10, 400, 60),
-            $"Breite {Width * 2f:0.00} m   Höhe {Height * 2f:0.00} m   Rundheit {Roundness:P0}\n" +
-            "W/A/S/D bewegen   LEERTASTE = rund formen");
+        Width = Mathf.Min(Width + amount, maxRadius);
+        Height = Mathf.Min(Height + amount, maxRadius);
+        ApplyShape();
     }
 }
